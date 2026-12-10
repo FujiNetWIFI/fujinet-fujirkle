@@ -1,6 +1,6 @@
 # Fujirkle
 
-Fujirkle is a FujiNet-enabled push-your-luck dice game built with the MekkoGX retro build system. It runs on the Tandy Color Computer, MS-DOS, Atari 8-bit, Apple II, Coleco Adam, TRS-80 Model II, and Intellivision.
+Fujirkle is a FujiNet-enabled push-your-luck dice game built with the MekkoGX retro build system. It runs on the Tandy Color Computer, MS-DOS, Atari 8-bit, Apple II, Coleco Adam, TRS-80 Model II, Intellivision, and Atari 2600.
 
 ## Features
 
@@ -22,6 +22,7 @@ Fujirkle is a FujiNet-enabled push-your-luck dice game built with the MekkoGX re
 | Coleco Adam | 32x24 | `r2r/adam/fujirkle.ddp` |
 | TRS-80 Model II | 80x24 | `r2r/model2/fujirkle.imd` |
 | Intellivision | 20x12 | `intv/fujirkle.rom` |
+| Atari 2600 | 36x14 | `atari2600/build/fujirkle.bin` |
 
 The game board uses one of two layouts, chosen by screen width rather than by
 model. Forty or more columns get the split dice strip with button tiles (the
@@ -37,6 +38,7 @@ with vertical button words.
 - z88dk (`zcc`) for Coleco Adam and TRS-80 Model II
 - cpmtools and `raw2imd` for the Model II disk
 - IntyBASIC and `as1600` for Intellivision
+- Macroassembler AS and a `fujinet-firmware` checkout for Atari 2600
 - `git`: the build clones and builds `fujinet-lib`
 
 ## Build commands
@@ -52,6 +54,7 @@ make apple2
 make adam
 make model2
 make -C intv
+make -C atari2600
 ```
 
 `coco-dist` builds both CoCo binaries onto one disk. It runs `make clean` first,
@@ -63,7 +66,9 @@ rebuild them afterwards.
 Boot the generated disk image on the target system. The combined CoCo disk
 contains a loader that auto-detects the model and runs the correct binary. The
 MS-DOS image carries an `AUTOEXEC.BAT` that launches the game. On the Model II,
-run `FUJIRKLE` from the image's drive under Pickles & Trout CP/M.
+run `FUJIRKLE` from the image's drive under Pickles & Trout CP/M. On the Atari
+2600, boot `fujirkle.bin` from CONFIG on a FujiNet cartridge; see
+`atari2600/README.md`.
 
 ## Local development
 
